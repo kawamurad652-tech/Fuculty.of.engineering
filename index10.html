@@ -1,0 +1,359 @@
+<!-- index.html -->
+<!-- فایلەکان لە هەمان فولدەر دابنێ: lecture 1.pdf و lecture2.pdf -->
+
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>زانکۆی سۆران - فاکەڵتی ئەندازیاری</title>
+
+<style>
+:root{
+  --blue:#102a43; --blue2:#1d4e89; --gold:#d4a017;
+  --bg:#eef3f8; --card:#ffffff; --text:#1f2937;
+  --border:#d9e2ec; --shadow:0 12px 35px rgba(16,42,67,.15);
+}
+body.dark{
+  --bg:#0b1220; --card:#172033; --text:#f8fafc;
+  --border:#2d3b52; --shadow:0 12px 35px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,var(--blue),var(--blue2));color:white;text-align:center;padding:45px 15px;border-bottom:7px solid var(--gold)}
+header h1{margin:12px 0 5px;font-size:32px}
+.topbar{max-width:1100px;margin:25px auto;padding:0 15px;display:flex;gap:12px;flex-wrap:wrap}
+button{border:0;cursor:pointer;background:linear-gradient(135deg,var(--blue),var(--blue2));color:white;padding:13px 20px;border-radius:14px;font-weight:bold;font-size:15px;transition:.25s}
+button:hover{background:linear-gradient(135deg,var(--gold),#f6c453);color:var(--blue)}
+.gold{background:linear-gradient(135deg,var(--gold),#f6c453);color:var(--blue)}
+.container{max-width:1100px;margin:auto;padding:0 15px 45px}
+.page{display:none}.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card,.item,.file{background:var(--card);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow)}
+.card{padding:28px;text-align:center;margin-bottom:22px}
+.item{padding:30px 22px;text-align:center;cursor:pointer;transition:.3s}
+.item:hover{transform:translateY(-7px);border-color:var(--gold)}
+.item h2,.card h2,.file h3{color:var(--gold)}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.file{padding:24px;text-align:center;transition:.25s}
+.file:hover{transform:translateY(-5px);border-color:var(--gold)}
+footer{background:linear-gradient(135deg,var(--blue),var(--blue2));color:white;text-align:center;padding:30px;border-top:6px solid var(--gold)}
+.subject-name{direction:ltr}
+@media(max-width:800px){.grid,.files{grid-template-columns:1fr}button{width:100%}}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="viber_image_2024-12-11_20-16-09-438.png" style="width:90px; height:110px;">
+  <h1>🎓 زانکۆی سۆران - فاکەڵتی ئەندازیاری</h1>
+  <p>📚 سەکۆیەکی زانستی بۆ سەرچاوەکانی قوتابیان</p>
+</header>
+
+<div id="homeTopbar" class="topbar">
+  <button onclick="showDepartments()">🏠 پەڕەی سەرەکی</button>
+  <button id="modeBtn" class="gold" onclick="toggleDark()">🌙 گۆڕین بۆ دۆخی شەو</button>
+</div>
+
+<div class="container">
+
+  <div id="departmentsPage" class="page active">
+    <div class="card">
+      <h2>🏛️ بەشەکان</h2>
+      <p>بەشێک هەڵبژێرە</p>
+    </div>
+    <div id="departmentsBox" class="grid"></div>
+  </div>
+
+  <div id="stagesPage" class="page">
+    <div class="card">
+      <button onclick="showDepartments()">⬅️ گەڕانەوە بۆ بەشەکان</button>
+      <h2 id="departmentTitle"></h2>
+      <p>قۆناغێک هەڵبژێرە</p>
+    </div>
+    <div id="stagesBox" class="grid"></div>
+  </div>
+
+  <div id="semestersPage" class="page">
+    <div class="card">
+      <button onclick="showStages()">⬅️ گەڕانەوە بۆ قۆناغەکان</button>
+      <button class="gold" onclick="showDepartments()">🏠 پەڕەی سەرەکی</button>
+      <h2 id="stageTitle"></h2>
+      <p>سمستەرێک هەڵبژێرە</p>
+    </div>
+    <div id="semestersBox" class="grid"></div>
+  </div>
+
+  <div id="subjectsPage" class="page">
+    <div class="card">
+      <button onclick="showSemesters()">⬅️ گەڕانەوە بۆ سمستەرەکان</button>
+      <button class="gold" onclick="showDepartments()">🏠 پەڕەی سەرەکی</button>
+      <h2 id="semesterTitle"></h2>
+      <p>دەرسێک هەڵبژێرە</p>
+    </div>
+    <div id="subjectsBox" class="grid"></div>
+  </div>
+
+  <div id="subjectPage" class="page">
+    <div class="card">
+      <button onclick="showSubjects()">⬅️ گەڕانەوە بۆ دەرسەکان</button>
+      <button class="gold" onclick="showDepartments()">🏠 پەڕەی سەرەکی</button>
+      <h2 id="subjectTitle"></h2>
+      <p>ناوەڕۆکی دەرسەکە</p>
+    </div>
+    <div id="filesBox" class="files"></div>
+  </div>
+
+  <div id="filePage" class="page">
+    <div class="card">
+      <button onclick="showSubject()">⬅️ گەڕانەوە بۆ ناو دەرس</button>
+      <button class="gold" onclick="showDepartments()">🏠 پەڕەی سەرەکی</button>
+      <h2 id="fileTitle"></h2>
+      <p id="fileText"></p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>🏫 Faculty of Engineering - Soran University</p>
+  <p>💻 گەشەپێدراوە لەلایەن Eng. k.M.S</p>
+  <p>📅 ٢٠٢٦</p>
+</footer>
+
+<script>
+const data=[
+{
+name:"🏗️ بەشی ئەندازیاری شارستانی",
+stages:[
+{name:"📘 قۆناغی یەکەم",semesters:[
+{name:"🟦 سمستەری یەکەم",subjects:["Mathematics I","Engineering Drawing","English Language","Computer Skills"]},
+{name:"🟩 سمستەری دووەم",subjects:["Mathematics II","AutoCAD","Physics","Chemistry"]}
+]},
+{name:"📗 قۆناغی دووەم",semesters:[
+{name:"🟦 سمستەری یەکەم",subjects:["Strength of Materials I","Surveying I","Mathematics III"]},
+{name:"🟩 سمستەری دووەم",subjects:["Strength of Materials II","Surveying II","Fluid Mechanics I"]}
+]},
+{name:"📙 قۆناغی سێیەم",semesters:[
+{name:"🟦 سمستەری یەکەم",subjects:["Theory of Structures","Reinforced Concrete I","Soil Mechanics I"]},
+{name:"🟩 سمستەری دووەم",subjects:["Reinforced Concrete II","Transportation Engineering I","Hydrology"]}
+]},
+{name:"📕 قۆناغی چوارەم",semesters:[
+{name:"🟦 سمستەری یەکەم",subjects:["Steel Design II","Foundation Engineering","Sanitary Engineering"]},
+{name:"🟩 سمستەری دووەم",subjects:["Bridge Engineering","Estimation & Cost","Environmental Engineering"]}
+]}
+]
+},
+{
+name:"⚗️ بەشی ئەندازیاری کیمیایی",
+stages:[
+{name:"📘 قۆناغی یەکەم",semesters:[
+{name:"🟦 سمستەری یەکەم",subjects:["Mathematics I","General Chemistry","Physics","English Language"]},
+{name:"🟩 سمستەری دووەم",subjects:["Mathematics II","Organic Chemistry","Computer Skills","Engineering Drawing"]}
+]},
+{name:"📗 قۆناغی دووەم",semesters:[
+{name:"🟦 سمستەری یەکەم",subjects:["Chemical Process Principles I","Thermodynamics I","Fluid Mechanics"]},
+{name:"🟩 سمستەری دووەم",subjects:["Chemical Process Principles II","Thermodynamics II","Heat Transfer"]}
+]},
+{name:"📙 قۆناغی سێیەم",semesters:[
+{name:"🟦 سمستەری یەکەم",subjects:["Mass Transfer II","Reaction Engineering I","Process Control I"]},
+{name:"🟩 سمستەری دووەم",subjects:["Reaction Engineering II","Separation Processes","Process Control II"]}
+]},
+{name:"📕 قۆناغی چوارەم",semesters:[
+{name:"🟦 سمستەری یەکەم",subjects:["Plant Design II","Corrosion Engineering","Project I"]},
+{name:"🟩 سمستەری دووەم",subjects:["Biochemical Engineering","Industrial Management","Project II"]}
+]}
+]
+},
+{
+name:"🛢️ بەشی ئەندازیاری نەفت",
+stages:[
+{name:"📘 قۆناغی یەکەم",semesters:[
+{name:"🟦 سمستەری یەکەم",subjects:["Mathematics I","General Chemistry","Physics","English Language"]},
+{name:"🟩 سمستەری دووەم",subjects:["Mathematics II","Geology","Computer Skills","Engineering Drawing"]}
+]},
+{name:"📗 قۆناغی دووەم",semesters:[
+{name:"🟦 سمستەری یەکەم",subjects:["Petroleum Geology","Fluid Mechanics","Thermodynamics"]},
+{name:"🟩 سمستەری دووەم",subjects:["Drilling Engineering I","Reservoir Engineering I","Petroleum Chemistry"]}
+]},
+{name:"📙 قۆناغی سێیەم",semesters:[
+{name:"🟦 سمستەری یەکەم",subjects:["Drilling Engineering II","Reservoir Engineering II","Production Engineering I"]},
+{name:"🟩 سمستەری دووەم",subjects:["Production Engineering II","Enhanced Oil Recovery","Natural Gas Engineering"]}
+]},
+{name:"📕 قۆناغی چوارەم",semesters:[
+{name:"🟦 سمستەری یەکەم",subjects:["Reservoir Simulation","Well Test Analysis","Project I"]},
+{name:"🟩 سمستەری دووەم",subjects:["Offshore Petroleum Engineering","Refinery Engineering","Project II"]}
+]}
+]
+},
+{
+name:"🤖 بەشی ئەندازیاری ڕۆبۆتیک",
+stages:[
+{name:"📘 قۆناغی یەکەم",semesters:[
+{name:"🟦 سمستەری یەکەم",subjects:["Mathematics I","Physics","Computer Programming I","English Language"]},
+{name:"🟩 سمستەری دووەم",subjects:["Mathematics II","Digital Logic Design","Computer Programming II","Engineering Drawing"]}
+]},
+{name:"📗 قۆناغی دووەم",semesters:[
+{name:"🟦 سمستەری یەکەم",subjects:["Electronics I","Signals and Systems","Mechanics for Robotics"]},
+{name:"🟩 سمستەری دووەم",subjects:["Electronics II","Microcontrollers","Control Systems I"]}
+]},
+{name:"📙 قۆناغی سێیەم",semesters:[
+{name:"🟦 سمستەری یەکەم",subjects:["Robotics I","Control Systems II","Embedded Systems"]},
+{name:"🟩 سمستەری دووەم",subjects:["Robotics II","Artificial Intelligence","Computer Vision I"]}
+]},
+{name:"📕 قۆناغی چوارەم",semesters:[
+{name:"🟦 سمستەری یەکەم",subjects:["Autonomous Robots","Industrial Robotics","Project I"]},
+{name:"🟩 سمستەری دووەم",subjects:["Mobile Robotics","Robot Operating System","Project II"]}
+]}
+]
+}
+];
+
+let selectedDepartment=null,selectedStage=null,selectedSemester=null,selectedSubject=null;
+
+const fileTypes=[
+{title:"📘 نۆتەکان"},
+{title:"📝 ئەرکەکان"},
+{title:"📚 سەرچاوەکان"},
+{title:"🎥 ڤیدیۆکان"},
+{title:"🧪 نموونەکان"},
+{title:"📄 تاقیکردنەوەکان"}
+];
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.getElementById("homeTopbar").style.display=id==="departmentsPage"?"flex":"none";
+window.scrollTo(0,0);
+}
+
+function showDepartments(){
+const box=document.getElementById("departmentsBox");
+box.innerHTML="";
+data.forEach((dept,index)=>{
+box.innerHTML+=`<div class="item" onclick="openDepartment(${index})"><h2>${dept.name}</h2><p>👆 کرتە بکە بۆ قۆناغەکان</p></div>`;
+});
+showPage("departmentsPage");
+}
+
+function openDepartment(index){
+selectedDepartment=data[index];
+document.getElementById("departmentTitle").innerText=selectedDepartment.name;
+const box=document.getElementById("stagesBox");
+box.innerHTML="";
+selectedDepartment.stages.forEach((stage,index)=>{
+box.innerHTML+=`<div class="item" onclick="openStage(${index})"><h2>${stage.name}</h2><p>📂 کرتە بکە بۆ سمستەرەکان</p></div>`;
+});
+showPage("stagesPage");
+}
+
+function showStages(){
+openDepartment(data.indexOf(selectedDepartment));
+}
+
+function openStage(index){
+selectedStage=selectedDepartment.stages[index];
+document.getElementById("stageTitle").innerText=selectedDepartment.name+" - "+selectedStage.name;
+const box=document.getElementById("semestersBox");
+box.innerHTML="";
+selectedStage.semesters.forEach((semester,index)=>{
+box.innerHTML+=`<div class="item" onclick="openSemester(${index})"><h2>${semester.name}</h2><p>📚 کرتە بکە بۆ دەرسەکان</p></div>`;
+});
+showPage("semestersPage");
+}
+
+function showSemesters(){
+openStage(selectedDepartment.stages.indexOf(selectedStage));
+}
+
+function openSemester(index){
+selectedSemester=selectedStage.semesters[index];
+document.getElementById("semesterTitle").innerText=selectedDepartment.name+" - "+selectedStage.name+" - "+selectedSemester.name;
+const box=document.getElementById("subjectsBox");
+box.innerHTML="";
+selectedSemester.subjects.forEach((subject,index)=>{
+box.innerHTML+=`<div class="item" onclick="openSubject(${index})"><h2 class="subject-name">📌 ${subject}</h2><p>📖 چوونە ناو دەرس</p></div>`;
+});
+showPage("subjectsPage");
+}
+
+function showSubjects(){
+openSemester(selectedStage.semesters.indexOf(selectedSemester));
+}
+
+function openSubject(index){
+selectedSubject=selectedSemester.subjects[index];
+document.getElementById("subjectTitle").innerText=selectedSubject;
+const box=document.getElementById("filesBox");
+box.innerHTML="";
+fileTypes.forEach((file,index)=>{
+box.innerHTML+=`<div class="file" onclick="openFile(${index})"><h3>${file.title}</h3><p>کرتە بکە بۆ کردنەوە</p></div>`;
+});
+showPage("subjectPage");
+}
+
+function showSubject(){
+openSubject(selectedSemester.subjects.indexOf(selectedSubject));
+}
+
+function openFile(index){
+const file=fileTypes[index];
+let html=`<p>${file.title}</p>`;
+
+if(
+selectedDepartment.name.includes("شارستانی") &&
+selectedStage.name.includes("دووەم") &&
+selectedSemester.name.includes("دووەم") &&
+selectedSubject==="Fluid Mechanics I" &&
+file.title.includes("نۆتەکان")
+){
+html+=`
+<br>
+<a href="./lecture%201.pdf" target="_blank"><button>📘 Lecture 1 </button></a>
+<br><br>
+<a href="./lecture%202.pdf" target="_blank"><button>📘 Lecture 2</button></a>
+<br><br>
+<a href="./lecture%203.pdf" target="_blank"><button>📘 Lecture 3</button></a>
+`;
+}else{
+html+=`<p>هیچ فایلێک دانەنراوە.</p>`;
+}
+
+if(
+  selectedDepartment.name.includes("کیمیایی") &&
+  selectedStage.name.includes("یەکەم") &&
+  selectedSemester.name.includes("یەکەم") &&
+  selectedSubject === "General Chemistry" &&
+  file.title.includes("نۆتەکان")
+){
+  html += `
+    <br>
+    <a href="./general-chemistry-lecture1.pdf" target="_blank">
+      <button>📘 Lecture 1 - General Chemistry</button>
+    </a>
+  `;
+}
+document.getElementById("fileTitle").innerText=selectedSubject+" - "+file.title;
+document.getElementById("fileText").innerHTML=html;
+showPage("filePage");
+
+}
+
+function toggleDark(){
+document.body.classList.toggle("dark");
+const isDark=document.body.classList.contains("dark");
+localStorage.setItem("mode",isDark?"dark":"light");
+document.getElementById("modeBtn").innerText=isDark?"☀️ گۆڕین بۆ دۆخی ڕۆژ":"🌙 گۆڕین بۆ دۆخی شەو";
+}
+
+if(localStorage.getItem("mode")==="dark"){
+document.body.classList.add("dark");
+document.getElementById("modeBtn").innerText="☀️ گۆڕین بۆ دۆخی شەو";
+}
+
+showDepartments();
+</script>
+
+</body>
+</html>
